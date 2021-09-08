@@ -1,3 +1,34 @@
+*  jsonb_keys_to_vals(
+*  jsonb_object_keys_maxlength(j jsonb) → int AS $f$
+*  jsonb_object_length(j jsonb) → int AS $f$
+*  jsonb_objslice(
+*  pg_csv_head_tojsonb(
+* ROUND(float,int) → NUMERIC AS $wrap$
+* array_length(a anyarray) → integer AS $wrap$
+* array_to_formated_pairs(x text[]) → text AS $f$
+* col_description(
+* copy_csv(
+* geohash_checkprefix(
+* geohash_distribution_format(
+* geohash_distribution_summary(
+* geohash_distribution_tots(p_j jsonb) → jsonb AS $f$
+* iIF(
+* json_array_totext(json) → text[] AS $f$
+* jsonb_array_totext(jsonb) → text[] AS $f$
+* jsonb_pg_stat_file(
+* jsonb_read_stat_file(
+* jsonb_strip_nulls(
+* lexname_to_unix(p_lexname text) → text AS $$
+* pg_csv_head(
+* pg_read_file(f text, missing_ok boolean) → text AS $$
+* pg_tablestruct_dump_totext(
+* rel_columns(
+* rel_description(
+* round_minutes(TIMESTAMP WITHOUT TIME ZONE, integer)
+* round_minutes(TIMESTAMP WITHOUT TIME ZONE, integer,text) → text AS $wrap$
+* text_to_boolean(x text, as_null boolean DEFAULT NULL) → boolean AS $f$
+* volat_file_write() ...
+
 ```SQL
 /**
  * Public library for dl03t_main and other databases.
