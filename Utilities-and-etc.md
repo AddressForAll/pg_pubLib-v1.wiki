@@ -1,3 +1,93 @@
+## Internas LIB
+
+* lib.brdate2isodate(text,text default NULL) → text
+* lib.check_is(text,JSONb) → boolean
+* lib.initcap_sep(text,text DEFAULT '\s\.:;,') → text
+* lib.isodate2brdate(text) → text
+* lib.junpack(
+* lib.ltree_pretty(
+* lib.multimetaphone(
+* lib.multimetaphone(
+* lib.name2lex(
+* lib.normalizeterm(
+* lib.normalizeterm2(
+* lib.preserve_notnull(
+* lib.set_kx(
+* lib.set_obj(
+* lib.supertrim(
+* lib.to_jsonb(
+* lib.to_jsonb(
+* lib.to_texts( JSON ) → text[]
+* lib.to_texts( JSONb ) → text[]
+* lib.txt_to_pairs(
+* lib.urn_ltquery(text) → ltxtquery
+* lib.urn_nlevel(text,text DEFAULT ':') → int
+* lib.urn_prefix(
+* lib.urn_prefix_array(
+* lib.urn_prefix_get( -- em uso?
+* lib.urn_prefix_labels(
+* lib.urn_pretty(
+* lib.urn_pretty_partes(
+* lib.urn_rm_schema(text) → text
+* lib.urn_to_ltree(
+* lib.xpath_byid(
+* lib.xpath_byparent(
+* lib.xpath_byparent_1txt(xml,text,text DEFAULT '') → text AS $wrap$
+
+## Public
+
+* ROUND(float,int) → NUMERIC
+* ST_GeomFromGeoJSON_sanitized( p_j  JSONb, p_srid int DEFAULT 4326) → geometry
+* bbox_bounds(p_geom geometry) → jsonb[]
+* bigint_base_encode(
+* bigint_base_encode(
+* bigint_base_encode(
+* code_cut_prefix(
+* code_format(
+* fn_array_agg_notnull (
+* get_utmzone(
+* get_utmzone_bydump(p_geom geometry) → integer[]
+* nameprop_firstlast_str(text) → text AS $wrap$
+* read_geojson(
+* srid_name(p_srid int[], p_cut_pref boolean DEFAULT false) → text[]
+* ST_AsGeoJSONb( -- ST_AsGeoJSON_complete
+* array_distinct_sort (
+* array_intersect(anyarray, anyarray) → anyarray
+* array_merge_sort(
+* array_subtraction(anyarray, anyarray)  → anyarray
+* bag.cat(jsonb,jsonb) → JSONb
+* bigint_base_decode(
+* bigint_base_decode(
+* bigint_geohash_b32tob4(
+* bigint_geohash_b4tob32(
+* bigint_geohash_decode(
+* bigint_geohash_encode(
+* copy_csv(
+* file_debug_glob(p_scan text) → text
+* file_get_contents(p_file text) → text AS $$
+* file_put_contents(
+* file_rename(p_file1 text, p_f2 text) → void
+* file_rename_glob(
+* iIF(
+* jsonb_array_totext(JSONb) → text[] AS $$
+* jsonb_build_object_notnull(p_j JSONb,) → JSONb
+* jsonb_merge_sum(  jsonb, jsonb ) → jsonb
+* jsonb_object_1key( p_j jsonb ) → text
+* jsonb_select_keys(jsonb, text[]) → jsonb
+* jsonb_toempty(p_j1 JSONb, p_must_object boolean true) → JSONb
+* lib.array_pop_off(ANYARRAY) → ANYARRAY
+* lib.concat_notnull(
+* lib.json_array_castext(json) → text[]
+* lib.url_tocmp(url text) → text
+* nameprop_firstlast(
+* sha(bytea,text DEFAULT 'sha1') → text AS $$
+* sha(text,text DEFAULT 'sha1') → text AS $$
+* std_setmaxval(
+* unicode_normalize(str text) → text
+* xml_to_string(
+
+---------
+
 ```sql
 -- CREATE EXTENSION IF NOT EXISTS intarray; -- mais rápido! segundo https://stackoverflow.com/a/12870458/287948
 -- confira https://www.postgresql.org/docs/current/static/intarray.html
