@@ -1,3 +1,7 @@
+Lembrete, depois de write:
+```sh
+sudo chown peter:peter /tmp/test.txt; more /tmp/test.txt
+```
 ## Internas LIB
 
 * lib.brdate2isodate(text,text default NULL) → text
