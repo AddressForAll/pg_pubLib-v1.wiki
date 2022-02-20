@@ -20,7 +20,7 @@ FROM show_UDF_simple('public','^(to_bigint|to_integer|to_hex|stragg_prefix|str_u
 ...
 ```
 <table>
-<tr><td> Function<p>Description<br>Example</p></td></tr>
+<tr><td> Function / Description / Example </td></tr>
 
  <tr><td> <b><code>iif(</code></b><i>boolean, anyelement, anyelement</i><b><code>)</code> → </b> <i>anyelement</i> <p>Immediate IF. Sintax sugar for the most frequent CASE-WHEN. Avoid with text, need explicit cast.</p>  </td></tr>
  <tr><td> <b><code>round(</code></b><i>double precision, integer</i><b><code>)</code> → </b> <i>numeric</i> <p>Cast for ROUND(float,x). Useful for SUM, AVG, etc. See also https://stackoverflow.com/a/20934099/287948.</p>  </td></tr>
