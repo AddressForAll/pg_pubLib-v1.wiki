@@ -1,35 +1,151 @@
 
 ```sql
--- 00 general
-SELECT '<tr><td> <b><code>'||name||'(</code></b><i>'|| array_to_string(arguments_simplified,', ')||'</i><b><code>)</code> → </b> <i>'||return_type||'</i> <p>'|| comment||'</p>  </td></tr>' as html_doc 
-FROM show_UDF_simple('public','^(iif|round|round|minutes|trunc_bin)$');
-
--- 01 array
-SELECT '<tr><td> <b><code>'||name||'(</code></b><i>'|| array_to_string(arguments_simplified,', ')||'</i><b><code>)</code> → </b> <i>'||return_type||'</i> <p>'|| comment||'</p>  </td></tr>' as html_doc 
-FROM show_UDF_simple('public','^(pg_csv_head|pg_csv_head_tojsonb|jsonb_to_bigints|jsonb_to_bigints|unnest_2d_1d|array_.+)$');
-
+-- 00 general:
+SELECT volat_file_write( '/tmp/lix00gen.md',
+  pgdoc.doc_UDF_show_simple_asXHTML( 'public', '^(iif|round|round|minutes|trunc_bin)$', false)::text 
+);
+-- 01 array:
+SELECT volat_file_write( '/tmp/lix01arr.md',
+  pgdoc.doc_UDF_show_simple_asXHTML( 'public', '^(pg_csv_head|pg_csv_head_tojsonb|jsonb_to_bigints|jsonb_to_bigints|unnest_2d_1d|array_.+)$', false)::text 
+);
 -- 01 python-string
-SELECT '<tr><td> <b><code>'||name||'(</code></b><i>'|| array_to_string(arguments_simplified,', ')||'</i><b><code>)</code> → </b> <i>'||return_type||'</i> <p>'|| comment||'</p>  </td></tr>' as html_doc 
-FROM show_UDF_simple('public','^(py3_return_version|str_to_normalized_unicode|yaml_to_jsonb|jsonb_to_yaml|file_exists|jsonb_mustache_render|yamlfile_to_jsonb)$');
-
--- 02 string
-SELECT '<tr><td> <b><code>'||name||'(</code></b><i>'|| array_to_string(arguments_simplified,', ')||'</i><b><code>)</code> → </b> <i>'||return_type||'</i> <p>'|| comment||'</p>  </td></tr>' as html_doc 
-FROM show_UDF_simple('public','^(to_bigint|to_integer|to_hex|stragg_prefix|str_urldecode|str_abbrev.+)$');
-
+SELECT volat_file_write( '/tmp/lix01py.md',
+  pgdoc.doc_UDF_show_simple_asXHTML( 'public', '^(py3_return_version|str_to_normalized_unicode|yaml_to_jsonb|jsonb_to_yaml|file_exists|jsonb_mustache_render|yamlfile_to_jsonb)$', false)::text 
+);
+-- 02 string:
+SELECT volat_file_write( '/tmp/lix02str.md',
+  pgdoc.doc_UDF_show_simple_asXHTML( 'public', '^(to_bigint|to_integer|to_hex|stragg_prefix|str_urldecode|str_abbrev.+)$', false)::text 
+);
 -- 03-admin
 ...
+
+INSERT INTO pgdoc.assert(udf_pubid,assert_group,query,result) VALUES
+  ('cbc3bb', 'general', 'SELECT iif(0=1,1,2)', '2' ),
+  ('cbc3bb', 'general', E'SELECT iif(0=0,\'Hello\'::text,\'Bye\')', 'Hello' ) 
+  -- ...
+;
 ```
-<table>
-<tr><td> Function / Description / Example </td></tr>
+## Resultado
 
- <tr><td> <b><code>iif(</code></b><i>boolean, anyelement, anyelement</i><b><code>)</code> → </b> <i>anyelement</i> <p>Immediate IF. Sintax sugar for the most frequent CASE-WHEN. Avoid with text, need explicit cast.</p>  </td></tr>
- <tr><td> <b><code>round(</code></b><i>double precision, integer</i><b><code>)</code> → </b> <i>numeric</i> <p>Cast for ROUND(float,x). Useful for SUM, AVG, etc. See also https://stackoverflow.com/a/20934099/287948.</p>  </td></tr>
- <tr><td> <b><code>round(</code></b><i>double precision, double precision</i><b><code>)</code> → </b> <i>float8</i> <p>ROUND by accuracy. See Round9 at https://stackoverflow.com/a/20933882/287948</p>  </td></tr>
+### 00 general
+<table><tr><td> Function / Description / Example </td></tr><tr>
+<td>
+<b><code>iif(</code></b><i>boolean, anyelement, anyelement</i><b><code>)</code> → </b> <i>anyelement</i>
+<p class="pgdoc_comment">Immediate IF. Sintax sugar for the most frequent CASE-WHEN. Avoid with text, need explicit cast.</p>  
+<p class="pgdoc_examples"><code>SELECT iif(0=1,1,2)</code> <br/> <code>SELECT iif(0=0,'Hello'::text,'Bye')</code></p>  
+</td>
+</tr><tr>
+<td>
+<b><code>round(</code></b><i>double precision, integer</i><b><code>)</code> → </b> <i>numeric</i>
+<p class="pgdoc_comment">Cast for ROUND(float,x). Useful for SUM, AVG, etc. See also https://stackoverflow.com/a/20934099/287948.</p>  
+</td>
+</tr><tr>
+<td>
+<b><code>round(</code></b><i>double precision, double precision</i><b><code>)</code> → </b> <i>float8</i>
+<p class="pgdoc_comment">ROUND by accuracy. See Round9 at https://stackoverflow.com/a/20933882/287948</p>  
+</td>
+</tr><tr>
+<td>
+<b><code>trunc_bin(</code></b><i>bigint, integer</i><b><code>)</code> → </b> <i>int8</i>
 
- <tr><td> <b><code>jsonb_to_bigints(</code></b><i>jsonb</i><b><code>)</code> → </b> <i>_int8</i> <p>Casts JSON array of non-floating numbers to SQL array of bigints.</p>  </td></tr>
- <tr><td> <b><code>pg_csv_head(</code></b><i>text, text, bigint</i><b><code>)</code> → </b> <i>_text</i> <p>Devolve array do header de um arquivo CSV com separador estrito, lendo apenas primeiros bytes.</p>  </td></tr>
+</td>
+</tr></table>
 
 
-</table>
+### 01 array
+<table><tr><td> Function / Description / Example </td></tr><tr>
+<td>
+<b><code>array_agg_cat(</code></b><i>anyarray</i><b><code>)</code> → </b> <i>anyarray</i>
 
+</td>
+</tr><tr>
+<td>
+<b><code>array_agg_cat_distinct(</code></b><i>anyarray</i><b><code>)</code> → </b> <i>anyarray</i>
 
+</td>
+</tr><tr>
+<td>
+<b><code>array_cat_distinct(</code></b><i>anyarray, anyarray</i><b><code>)</code> → </b> <i>anyarray</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>array_distinct_sort(</code></b><i>anyarray, boolean</i><b><code>)</code> → </b> <i>anyarray</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>array_fastsort(</code></b><i>anyarray</i><b><code>)</code> → </b> <i>anyarray</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>array_fillto(</code></b><i>anyarray, integer, anyelement</i><b><code>)</code> → </b> <i>anyarray</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>array_fillto_duo(</code></b><i>anyarray, anyarray, anyelement, anyarray, anyarray</i><b><code>)</code> → </b> <i>record</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>array_is_allsame(</code></b><i>anyarray</i><b><code>)</code> → </b> <i>bool</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>array_last(</code></b><i>anyarray</i><b><code>)</code> → </b> <i>anyelement</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>array_last_butnot(</code></b><i>anyarray, anyarray</i><b><code>)</code> → </b> <i>anyelement</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>array_last_butnot(</code></b><i>anyarray, anyelement</i><b><code>)</code> → </b> <i>anyelement</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>array_merge_sort(</code></b><i>anyarray, anyarray, boolean</i><b><code>)</code> → </b> <i>anyarray</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>array_reduce_dim(</code></b><i>anyarray</i><b><code>)</code> → </b> <i>anyarray</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>array_sample(</code></b><i>anyarray, integer</i><b><code>)</code> → </b> <i>anyarray</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>array_subtract(</code></b><i>anyarray, anyarray, boolean</i><b><code>)</code> → </b> <i>anyarray</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>jsonb_to_bigints(</code></b><i>jsonb</i><b><code>)</code> → </b> <i>_int8</i>
+<p class="pgdoc_comment">Casts JSON array of non-floating numbers to SQL array of bigints.</p>  
+</td>
+</tr><tr>
+<td>
+<b><code>pg_csv_head(</code></b><i>text, text, bigint</i><b><code>)</code> → </b> <i>_text</i>
+<p class="pgdoc_comment">Devolve array do header de um arquivo CSV com separador estrito, lendo apenas primeiros bytes.</p>  
+</td>
+</tr><tr>
+<td>
+<b><code>pg_csv_head_tojsonb(</code></b><i>text, boolean, text, bigint, boolean</i><b><code>)</code> → </b> <i>jsonb</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>unnest_2d_1d(</code></b><i>anyarray, anyarray</i><b><code>)</code> → </b> <i>anyarray</i>
+
+</td>
+</tr></table>
