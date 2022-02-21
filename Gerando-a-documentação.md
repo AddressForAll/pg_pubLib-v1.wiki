@@ -1,3 +1,4 @@
+Ver também [`/docs`](https://github.com/AddressForAll/pg_pubLib-v1/tree/main/docs) e [digital-guard/preserv/issue 84](https://github.com/digital-guard/preserv/issues/84)
 
 ```sql
 -- 00 general:
