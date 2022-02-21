@@ -149,3 +149,80 @@ INSERT INTO pgdoc.assert(udf_pubid,assert_group,query,result) VALUES
 
 </td>
 </tr></table>
+
+
+### python
+<table><tr><td> Function / Description / Example </td></tr><tr>
+<td>
+<b><code>file_exists(</code></b><i>text</i><b><code>)</code> → </b> <i>bool</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>jsonb_mustache_render(</code></b><i>text, jsonb, text</i><b><code>)</code> → </b> <i>text</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>jsonb_to_yaml(</code></b><i>text</i><b><code>)</code> → </b> <i>text</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>py3_return_version(</code></b><b><code>)</code> → </b> <i>text</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>str_to_normalized_unicode(</code></b><i>text</i><b><code>)</code> → </b> <i>text</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>yaml_to_jsonb(</code></b><i>text</i><b><code>)</code> → </b> <i>jsonb</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>yamlfile_to_jsonb(</code></b><i>text</i><b><code>)</code> → </b> <i>jsonb</i>
+
+</td>
+</tr></table>
+
+### 02 string
+<table><tr><td> Function / Description / Example </td></tr><tr>
+<td>
+<b><code>str_abbrev_minscore(</code></b><i>text, text, text, text</i><b><code>)</code> → </b> <i>text</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>str_abbrev_regex(</code></b><i>text</i><b><code>)</code> → </b> <i>text</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>str_urldecode(</code></b><i>text</i><b><code>)</code> → </b> <i>text</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>stragg_prefix(</code></b><i>text, ARRAY, text</i><b><code>)</code> → </b> <i>text</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>to_bigint(</code></b><i>text</i><b><code>)</code> → </b> <i>int8</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>to_hex(</code></b><i>ARRAY, integer</i><b><code>)</code> → </b> <i>_text</i>
+
+</td>
+</tr><tr>
+<td>
+<b><code>to_integer(</code></b><i>text</i><b><code>)</code> → </b> <i>int4</i>
+
+</td>
+</tr></table>
