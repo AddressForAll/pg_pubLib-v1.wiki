@@ -25,6 +25,11 @@ INSERT INTO pgdoc.assert(udf_pubid,assert_group,query,result) VALUES
   -- ...
 ;
 ```
+
+Convêm estruturar tudo isso nos scripts com target no *makefile* (tarefa pendente!). 
+
+A construção final do documento (copia/cola das tabelas) é artezanal, mas as tabelas não podem ser alteradas manualmente. Havendo necessidade, criar seções específicas para comentar exemplos ou descrever mais detalhes sobre as funções. Os ASSERTS continuam sendo um importante ativo neste processo... O parser será outra importante ferramenta.
+
 ## Resultado
 
 ### 00 general
