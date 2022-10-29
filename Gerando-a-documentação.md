@@ -1,24 +1,32 @@
-Ver também [`/docs`](https://github.com/AddressForAll/pg_pubLib-v1/tree/main/docs) e [digital-guard/preserv/issue 84](https://github.com/digital-guard/preserv/issues/84)
+Ver também [`/docs`](https://github.com/AddressForAll/pg_pubLib-v1/tree/main/docs) e [digital-guard/preserv/issue 84](https://github.com/digital-guard/preserv/issues/84)... In 2022-10 at https://github.com/AddressForAll/pg_pubLib-v1/blob/main/src/pgdoc-step1-ini.sql
 
+```sql
+-- all public UDF functions:
+SELECT volat_file_write( '/tmp/lix00gen.md',
+  pgdoc.doc_UDF_show_simple_asXHTML( 'public', '', 'ST_', false)::text 
+);
+```
+
+By prefix:
 ```sql
 -- 00 general:
 SELECT volat_file_write( '/tmp/lix00gen.md',
-  pgdoc.doc_UDF_show_simple_asXHTML( 'public', '^(iif|round|round|minutes|trunc_bin)$', false)::text 
+  pgdoc.doc_UDF_show_simple_asXHTML( 'public', '^(iif|round|round|minutes|trunc_bin)$', '', false)::text 
 );
 -- 01 array:
 SELECT volat_file_write( '/tmp/lix01arr.md',
-  pgdoc.doc_UDF_show_simple_asXHTML( 'public', '^(pg_csv_head|pg_csv_head_tojsonb|jsonb_to_bigints|jsonb_to_bigints|unnest_2d_1d|array_.+)$', false)::text 
+  pgdoc.doc_UDF_show_simple_asXHTML( 'public', '^(pg_csv_head|pg_csv_head_tojsonb|jsonb_to_bigints|jsonb_to_bigints|unnest_2d_1d|array_.+)$', '', false)::text 
 );
 -- 01 python-string
 SELECT volat_file_write( '/tmp/lix01py.md',
-  pgdoc.doc_UDF_show_simple_asXHTML( 'public', '^(py3_return_version|str_to_normalized_unicode|yaml_to_jsonb|jsonb_to_yaml|file_exists|jsonb_mustache_render|yamlfile_to_jsonb)$', false)::text 
+  pgdoc.doc_UDF_show_simple_asXHTML( 'public', '^(py3_return_version|str_to_normalized_unicode|yaml_to_jsonb|jsonb_to_yaml|file_exists|jsonb_mustache_render|yamlfile_to_jsonb)$', '', false)::text 
 );
 -- 02 string:
 SELECT volat_file_write( '/tmp/lix02str.md',
-  pgdoc.doc_UDF_show_simple_asXHTML( 'public', '^(to_bigint|to_integer|to_hex|stragg_prefix|str_urldecode|str_abbrev.+)$', false)::text 
+  pgdoc.doc_UDF_show_simple_asXHTML( 'public', '^(to_bigint|to_integer|to_hex|stragg_prefix|str_urldecode|str_abbrev.+)$', '', false)::text 
 );
 -- 03-admin
-...
+-- ...
 
 INSERT INTO pgdoc.assert(udf_pubid,assert_group,query,result) VALUES
   ('cbc3bb', 'general', 'SELECT iif(0=1,1,2)', '2' ),
