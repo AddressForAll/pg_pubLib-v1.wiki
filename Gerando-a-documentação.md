@@ -1,4 +1,4 @@
-Ver também [`/docs`](https://github.com/AddressForAll/pg_pubLib-v1/tree/main/docs) e [digital-guard/preserv/issue 84](https://github.com/digital-guard/preserv/issues/84)... In 2022-10 at https://github.com/AddressForAll/pg_pubLib-v1/blob/main/src/pgdoc-step1-ini.sql
+Ver também  [test long documentation](https://github.com/AddressForAll/pg_pubLib-v1/wiki/test-long-documentation),  [`/docs`](https://github.com/AddressForAll/pg_pubLib-v1/tree/main/docs) e [digital-guard/preserv/issue 84](https://github.com/digital-guard/preserv/issues/84)... In 2022-10 at https://github.com/AddressForAll/pg_pubLib-v1/blob/main/src/pgdoc-step1-ini.sql
 
 ```sql
 -- all public UDF functions:
