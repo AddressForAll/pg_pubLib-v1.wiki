@@ -1,5 +1,53 @@
 Ver também  [test long documentation](https://github.com/AddressForAll/pg_pubLib-v1/wiki/test-long-documentation),  [`/docs`](https://github.com/AddressForAll/pg_pubLib-v1/tree/main/docs) e [digital-guard/preserv/issue 84](https://github.com/digital-guard/preserv/issues/84)... In 2022-10 at https://github.com/AddressForAll/pg_pubLib-v1/blob/main/src/pgdoc-step1-ini.sql
 
+PS: ver schema `pg_catalog`  para as funções nativas.
+
+## Principal
+Um conjunto de filtros mais específicos é aplicado. O grep abaixo ajuda a obter as regular expressions.
+```sh
+grep -v COMMENT *.sql | grep FUNCTION 
+```
+```sql
+DELETE FROM pgdoc.selected_docs;
+
+WITH pubf AS (
+  SELECT * 
+  FROM pgdoc.doc_UDF_show_simplelines_asXHTML('public','','^(ST_|_st_|geometry_|_postgis_)')
+  WHERE j->>'language' IN ('sql', 'plpgsql', 'plpython3u') AND j->>'prokind' IN ('func', 'agg')
+)
+INSERT INTO pgdoc.selected_docs
+    SELECT 'misc.md', 'general', *
+    FROM pubf WHERE j->>'name' ~* '^(iIF|ROUND|trunc|decimal)'
+  UNION ALL
+    SELECT 'array.md', 'array', *
+    FROM pubf WHERE j->>'name' ~* '^(pg_csv_head|array_last|jsonb_to_|array_|unnest_|bigint2d_|base36_|ROUND)'
+  UNION ALL
+    SELECT 'string.md', 'python', *
+    FROM pubf WHERE j->>'name' ~* '^(py3_|str_to_normalized|yaml_to_jsonb|jsonb_to_yaml|file_exists|jsonb_mustache_render|yamlfile_to_jsonb|hcodes_common_prefix)'
+  UNION ALL
+    SELECT 'string.md', 'scalar', *
+    FROM pubf WHERE j->>'name' ~* '^(to_bigint|to_integer|to_hex|stragg_prefix|str_abbrev_|str_urldecode|lexname_)'
+  UNION ALL
+    SELECT 'misc.md', 'admin', *
+    FROM pubf WHERE j->>'name' ~* '^(pg_relation_lines|volat_file_write|pg_tablestruct_dump|jsonb_pg_stat|sql_parse_|doc_UDF_)'
+  UNION ALL
+    SELECT 'json.md', 'misc', *
+    FROM pubf WHERE j->>'name' ~* '^(jsonb_objslice|jsonb_object_keys_as|jsonb_strip_nulls|jsonb_object_len|jsonb_rename|jsonb_summable|jsonb_pretty|csv_to_jsonb)'
+  UNION ALL
+    SELECT 'string.md', 'aggregate', *
+    FROM pubf WHERE j->>'name' ~* '^(stragg_prefix)'
+  UNION ALL
+    SELECT 'hcode.md', 'Distrib', *
+    FROM pubf WHERE j->>'name' ~* '^(hcode_prefixset|geocode_distribution|hcode_distribution|hcode_signature)'
+  UNION ALL
+    SELECT 'hcode.md', 'Encode-Decode', *
+    FROM pubf WHERE j->>'name' ~* '^(varbit_to_int|vbit_to_baseh|baseh_|str_ggeohash_|str_geohash_|str_geouri)'
+;
+-- select file, grlabel, jinfo->>'name' as name from pgdoc.selected_docs;
+select pgdoc.doc_UDF_showselected_asMD_file();
+```
+
+## Outros
 ```sql
 -- all public UDF functions:
 SELECT volat_file_write( '/tmp/lix00gen.md',
