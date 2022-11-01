@@ -6,7 +6,10 @@ PS: ver schema `pg_catalog`  para as funções nativas.
 Um conjunto de filtros mais específicos é aplicado. O grep abaixo ajuda a obter as regular expressions.
 ```sh
 grep -v COMMENT *.sql | grep FUNCTION 
+# after all generation:
+sudo chmod 766 /tmp/*.md
 ```
+
 ```sql
 DELETE FROM pgdoc.selected_docs;
 
