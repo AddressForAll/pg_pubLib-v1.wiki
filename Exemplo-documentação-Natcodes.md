@@ -12,7 +12,7 @@ INSERT INTO pgdoc.selected_docs
     SELECT 'natcod.md', 'converters', *
     FROM pubf WHERE j->>'name' ~* '_to_'
   UNION ALL
-    SELECT 'natcod2.md', 'other', *
+    SELECT 'natcod.md', 'other', *
     FROM pubf WHERE not(j->>'name' ~* '_to_')
 ;
 SELECT pgdoc.doc_UDF_showselected_asMD_file()
