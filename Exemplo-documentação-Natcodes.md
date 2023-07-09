@@ -1,6 +1,8 @@
 Ver originais em https://github.com/osm-codes/NaturalCodes/blob/main/src/step01def-lib_NatCod.sql
 
 ```sql
+DELETE FROM pgdoc.selected_docs
+;
 WITH pubf AS (
   SELECT * 
   FROM pgdoc.doc_UDF_show_simplelines_asXHTML('natcod','')
