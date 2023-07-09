@@ -20,6 +20,10 @@ SELECT pgdoc.doc_UDF_showselected_asMD_file()
 ```
 Falta detectar os exemplos! 
 
+## Natcod notes
+
+The `baseh_to_vbit()` and `vbit_to_baseh()` functions are the core encode/decode  [Base&nbsp;h](https://wiki.addressforall.org/doc/C%C3%B3digo_natural/Base_h) functions. `strbit_to_vbit()`  and other are helper funcions. `str_to_vbit()` and `vbit_to_str()` are "hub functions".
+
 ## converters
 <table class="pgdoc_tab"><tr><td> Function / Description / Example </td></tr><tr>
                 <td>
