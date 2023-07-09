@@ -18,6 +18,7 @@ INSERT INTO pgdoc.selected_docs
 SELECT pgdoc.doc_UDF_showselected_asMD_file()
 ;
 ```
+Falta detectar os exemplos! 
 
 ## converters
 <table class="pgdoc_tab"><tr><td> Function / Description / Example </td></tr><tr>
